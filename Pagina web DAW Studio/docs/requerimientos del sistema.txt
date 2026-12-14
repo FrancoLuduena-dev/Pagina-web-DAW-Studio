@@ -1,0 +1,53 @@
+Billetera virtual
+
+Requerimientos funcionales
+Describen comportamientos, acciones o servicios que el sistema debe ofrecer.
+Por ejemplo:
+Registrar un usuario.
+crear un proyecto
+exportar un proyecto
+Permitir borrar un proyecto.
+Seguir a otro usuario
+dejar de seguir a un usuario 
+activar o desactivar notificaciones de seguidores
+Escuchar una cancion publicada 
+marcar como privada una cancion propia
+
+
+-----------------
+
+- Usuarios
+- logging y registro
+- Banco virtual
+- Billetera
+- Tienda virtual
+- Tienda de usuarios (usados)
+- Inventario de usuarios
+
+
+-----------------
+
+Requerimientos no funcionales
+Describen condiciones o cualidades que el sistema debe cumplir, pero que no se refieren
+directamente a una funcionalidad puntual.
+Por ejemplo:
+• Tiempo de respuesta.
+• Seguridad.
+• Disponibilidad.
+• Facilidad de uso.
+• Compatibilidad con ciertos dispositivos.
+• Resguardo de datos.
+• Trazabilidad de operaciones.
+Estos requerimientos suelen responder a preguntas como: ¿Con qué calidad, condición o
+restricción debe funcionar el sistema?
+
+-----------------
+
+- Usuarios
+- Banco virtual
+- Billetera
+- Tienda virtual
+- Tienda de usuarios (usados)
+- Inventario de usuarios
+
+-----------------

@@ -1,0 +1,119 @@
+Proyecto pagina de grabacion de audio con posibilidad de hacer multitracking desde el navegador sin necesidad de instalar un daw aparte.
+Con sector social donde usuarios comparten canciones que hayan decidido publicar y seguir a otros usuarios para estar al tanto de sus publicaciones.
+Permitira en un primer mvp unicamente usar el microfono del usuario que tenga conectado (mas adelante agregar la posibilidad de conectar multiples inputs)
+
+---------------------------------------------
+
+frontend diseño
+
+color grading general: naranjas oscuros otoñales mezclados de forma gradual con negros y amarillos oscuros
+
+---------------------------------------------
+
+Landing page (pagina principal) (no obliga a estar registrado, logeado para ver)
+
+arriba un navbar (con sus buscadores, opciones de filtrado y si no se tiene cuenta opcion de registrarse, una vez logeado boton de mi perfil)
+En el medio se ven las canciones publicadas por los usuarios ordenadas por la mas reciente publicada (canciones publicas obviamente), 
+ya sea en formato de track simple(cancion publicada sin imagen o video representativo) o con su imagen u video.
+aside al costado derecho (para publicidad a artistas de la pagina que esten siendo tendencia por ejemplo o usuarios que hayan pagado 
+por publicitar sus temas) 
+aside al costado izquierdo (cuentas que acceder a mi perfil, historial de canciones escuchadas recientemente, configuracion de la pagina)
+footer abajo (informacion tipica de footer)
+
+Un usuario no registrado no podras crear canciones ni seguir gente.
+
+---------------------------------------------
+
+roles de usuarios
+
+admin general, moderador, usuario normal
+Sin sistema de reportes
+cada cancion publicada se evalua por un moderador y se la hace publica cuando sea aprobada.
+
+
+---------------------------------------------
+
+Parte social de la pagina (entra en el mvp)
+Usuarios que puedan guardar sus canciones (de manera publica o privada)
+Espacio donde se vean las canciones publicas que comparten los usuarios
+Buscador de canciones
+Buscador de perfiles
+ver tu propio perfile
+ver perfil de otros usuarios
+
+Un perfil se compone de (vista de tu propio perfil)(mvp):
+foto de perfil
+Nombre de usuario
+Correo electronico 
+boton de editar informacion de perfil
+Cantidad de canciones publicadas 
+Cantidad de canciones exportadas (No publicadas aun)
+Cantidad de proyectos guardados que esten en proceso
+elegir una cancion para escucharla
+elegir un proyecto y cargar lo que tenias guardado para seguir trabajando en el (se pueden gestionar con fuciones de borrar, 
+cambiar nombre, cambiar descripcion, cambiar imagen para identificarla mas rapido o usar una generica)
+Cantidad de seguidores y seguidos.
+Notificaciones de movimiento (seguidores)
+
+Perfil de otro usuario muestra(mvp):
+Nombre de perfil
+foto de perfil
+boton de seguir o dejar de seguir si ya se esta siguiendo.
+boton de activar notificaciones por si se quiere recibir notificacion cada vez que sube una cancion
+canciones publicas, ya publicadas (una cancion tambien puede ser privada en ese caso solo se veria si el usuario esta siguiendo 
+al usuario con cuentra privada)
+
+Una cancion se compone de (tanto en mi perfil como al ver el perfil de otro usuario):
+Nombre de la cancion, genero musical, duracion total de la cancion, artista (usuario que lo creo), 
+si se quiere una breve descripcion, cantidad de reproducciones, promedio de estrellas (sistema calificacion de 5 estrellas), 
+cantidad de descargas, cantidad de guardados.
+
+Un proyecto se compone de (perfil propio unicamente):
+Nombre de proyecto, cantidad de pistas activas, duracion de lo que se tenga grabado, genero musical, breve descripcion opcional. 
+
+------------------------------------------------
+
+Parte de DAW (estudio de grabacion para crear)
+
+tracks con su boton de grabacion (on off), boton general de grabacion (hace play grabando las pistas que se les habilito el boton de grabacion a partir del punto de seleccion en la grilla), 
+boton de monitoreo, aislar (solo), mutear (mute), nombre, boton de efectos (el mvp no tendra efectos aun).
+click derecho (por fuera de un track) para desplegar opciones, la primera agregar mas tracks.
+click derecho dentro de un track para opciones de copiar, cortar, eliminar track.
+parte inferior tendra boton de activar metronomo, espacio para escribir el bpm deseado.
+
+Las pistas de audio grabadas se podran recortar o mover con el mouse, con click derecho sobre ellas despliega las opciones de copiar, cortar, pegar.
+
+
+-----------------------------------------------
+
+stack tecnologico: postgresql, typeorm para armar tablas, nest back, next front. JSONB para guardar las detalles del DAW en tablas.
+APIs del navegador (la base de todo):
+
+getUserMedia: pide permiso y te da acceso al micrófono.
+MediaRecorder: graba el stream del micrófono y te devuelve un archivo de audio (Blob). Es lo más simple para tu MVP.
+Web Audio API (AudioContext): reproduce, mezcla y procesa audio. Cada pista puede ser un nodo con su propio volumen (GainNode), y de ahí salen mute y solo. También te da un reloj de alta precisión, importante para sincronizar pistas y el metrónomo.
+AudioWorklet: procesamiento de audio en tiempo real en un hilo aparte. No lo necesitás en el MVP, pero es el camino para efectos más adelante.
+
+Librerías que te pueden ayudar (opcionales):
+
+Tone.js: capa más cómoda sobre Web Audio, con transporte, BPM y metrónomo ya resueltos.
+WaveSurfer.js: dibuja las formas de onda de los clips.
+Zustand (o similar): para manejar el estado del proyecto (pistas, clips, posición, bpm) en React.
+
+
+roadmap desarrollo
+
+frontend basico landing page (navbar con botones, footer con informacion de contacto, logo y nombre de la pagina, los dos asides basicos)
+
+pagina registro y logging
+
+pagina mi usuario
+
+
+
+
+
+
+
+
+

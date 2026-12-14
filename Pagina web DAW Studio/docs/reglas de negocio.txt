@@ -1,0 +1,4 @@
+Reglas de negocio: 
+decisiones que el sistema debe respetar.
+Una regla de negocio no describe simplemente una funcionalidad, sino una condición, restricción o criterio que surge del contexto en el que el 
+sistema será utilizado.

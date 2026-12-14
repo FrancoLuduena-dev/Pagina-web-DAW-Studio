@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  gap: 0.75rem;
+  background-color: #CF6955;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0.7rem;
+}
+
+.navbar nav {
+  display: flex;
+  justify-content: space-between; /* uno a cada extremo */
+  align-items: center;            /* centra verticalmente */
+  padding: 0 1rem;
+}
+
+.navLeft,
+.navRight {
+  display: flex;   /* elementos uno al lado del otro */
+  gap: 1rem;       /* separación entre ellos */
+  align-items: center;
+}
+
+.navbar a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px;
+  border-radius: 20px;
+  background-color: #171717;
+  padding: 0.5rem 1rem 0.5rem 1rem;
+}
+
+.navbar a:hover  {
+  background-color: #bb2c2c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .navbar nav {
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-around;
+  }
+  .navbar a {
+    text-align: center;
+    padding: 0.5rem 1rem;
+  }
+}
+
+
+

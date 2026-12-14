@@ -1,0 +1,431 @@
+Documentación del proyecto
+Plataforma web de grabación de audio y comunidad musical
+MVP definido
+Aplicación web
+Documento funcional v1.0
+
+
+1. Descripción general del proyecto
+El proyecto consiste en desarrollar una plataforma web de grabación y edición de audio que permita a los usuarios crear producciones musicales directamente desde el navegador, sin necesidad de instalar un DAW (Digital Audio Workstation) adicional.
+
+La plataforma combinará dos grandes funcionalidades:
+1. Estudio de grabación (DAW): permitirá grabar, organizar y editar múltiples pistas de audio dentro de un mismo proyecto, utilizando el micrófono conectado al dispositivo del usuario.
+2. Comunidad musical: permitirá compartir canciones, descubrir artistas, seguir otros perfiles, escuchar publicaciones y mantener una comunidad de usuarios relacionados con la producción musical.
+El objetivo es ofrecer una herramienta accesible que combine las funcionalidades esenciales de un estudio de grabación multipista con las características sociales de una plataforma musical.
+1.1. Objetivo principal
+Desarrollar una aplicación web que permita a cualquier usuario registrado crear proyectos musicales, grabar audio multipista, guardar sus trabajos y publicar sus producciones para compartirlas con otros usuarios.
+1.2. Alcance tecnológico inicial
+Para la primera versión (MVP), se establecen las siguientes limitaciones:
+- La grabación se realizará utilizando el micrófono disponible y conectado al dispositivo del usuario.
+- Se permitirá trabajar con múltiples pistas de audio.
+- No será necesario instalar un programa externo para grabar.
+- No se incluirá procesamiento mediante efectos de audio en el MVP.
+- No se permitirá conectar y administrar múltiples dispositivos de entrada de audio de manera independiente.
+- Las funcionalidades sociales estarán disponibles para usuarios registrados.
+Las funcionalidades avanzadas de conexión de dispositivos, efectos y procesamiento de audio quedarán para futuras versiones.
+
+2. Estructura general de la plataforma
+La aplicación estará organizada en los siguientes módulos:
+Módulo	Funcionalidad
+Landing Page	Presentación y descubrimiento de canciones públicas.
+Autenticación	Registro e inicio de sesión.
+Comunidad musical	Publicaciones, seguidores y descubrimiento de usuarios.
+Perfiles	Gestión del perfil propio y visualización de otros perfiles.
+Gestión de canciones	Guardado, publicación y administración de canciones.
+Gestión de proyectos	Administración de proyectos musicales en proceso.
+Estudio de grabación (DAW)	Grabación y edición de audio multipista.
+Notificaciones	Seguidores y novedades de usuarios seguidos.
+
+3. Landing Page – Página principal
+Incluido en MVP
+La Landing Page será la página de inicio de la aplicación y permitirá descubrir las canciones publicadas por la comunidad.
+
+No será obligatorio registrarse ni iniciar sesión para acceder a esta sección.
+3.1. Navbar – Barra de navegación
+Ubicada en la parte superior de la página.
+
+Contendrá:
+- Buscador de canciones.
+- Buscador de usuarios.
+- Opciones de filtrado de publicaciones.
+- Acceso al registro e inicio de sesión cuando el usuario no esté autenticado.
+- Botón de acceso al perfil personal cuando el usuario haya iniciado sesión.
+3.2. Feed de publicaciones
+Ubicado en la sección central de la página.
+
+Mostrará las canciones públicas compartidas por los usuarios, ordenadas cronológicamente, comenzando por las más recientemente publicadas.
+
+Las publicaciones podrán presentarse de dos maneras:
+- Track simple: publicación de audio sin imagen o video representativo.
+- Track multimedia: publicación de audio acompañada de una imagen o video.
+Cada publicación deberá permitir identificar la canción y acceder a su reproducción.
+3.3. Aside derecho – Publicidad y tendencias
+Espacio lateral destinado a destacar contenido de la comunidad.
+
+Podrá mostrar:
+- Artistas que estén siendo tendencia dentro de la plataforma.
+- Usuarios que hayan contratado espacios publicitarios.
+- Canciones promocionadas.
+- Publicaciones destacadas.
+3.4. Aside izquierdo – Navegación personal
+Espacio lateral destinado a facilitar el acceso a diferentes secciones de la plataforma.
+
+Contendrá:
+- Acceso al perfil personal.
+- Historial de canciones escuchadas recientemente.
+- Configuración de la página.
+El acceso al perfil personal estará disponible únicamente cuando el usuario haya iniciado sesión.
+3.5. Footer – Pie de página
+Contendrá información institucional y general de la plataforma:
+- Información sobre el proyecto.
+- Términos y condiciones.
+- Política de privacidad.
+- Información de contacto.
+- Redes sociales.
+- Información de derechos de autor.
+3.6. Restricciones para usuarios no registrados
+Los usuarios que accedan sin una cuenta podrán:
+- Visualizar canciones públicas.
+- Buscar canciones.
+- Explorar publicaciones públicas.
+No podrán:
+- Crear proyectos musicales.
+- Grabar canciones.
+- Guardar proyectos.
+- Seguir a otros usuarios.
+- Publicar canciones.
+- Acceder a funcionalidades personales.
+Se deberá solicitar el registro o inicio de sesión cuando intenten acceder a estas funcionalidades.
+
+4. Módulo social – Comunidad musical
+Incluido en MVP
+Este módulo permitirá que los usuarios interactúen entre sí, compartan sus producciones musicales y descubran nuevos artistas dentro de la plataforma.
+4.1. Funcionalidades generales
+Los usuarios registrados podrán:
+- Crear y guardar canciones.
+- Mantener canciones privadas o publicarlas.
+- Consultar las canciones públicas de otros usuarios.
+- Buscar canciones mediante un buscador.
+- Buscar perfiles de otros usuarios.
+- Visualizar su propio perfil.
+- Visualizar perfiles de otros usuarios.
+- Seguir y dejar de seguir usuarios.
+- Recibir notificaciones relacionadas con su actividad social.
+4.2. Perfil propio
+El perfil propio permitirá al usuario administrar su información personal, consultar sus producciones musicales y acceder a sus proyectos guardados.
+4.2.1. Información del perfil
+El perfil estará compuesto por los siguientes elementos:
+Campo	Descripción
+Foto de perfil	Imagen identificatoria del usuario.
+Nombre de usuario	Nombre público utilizado dentro de la plataforma.
+Correo electrónico	Dirección de correo asociada a la cuenta.
+Editar perfil	Botón para modificar la información personal.
+
+4.2.2. Estadísticas del usuario
+Se mostrarán los siguientes indicadores:
+- Cantidad de canciones publicadas (exportadas).
+- Cantidad de proyectos guardados que todavía se encuentran en proceso.
+- Cantidad de seguidores.
+- Cantidad de usuarios seguidos.
+4.2.3. Gestión de canciones
+El usuario podrá visualizar las canciones que haya creado y guardado.
+
+Cada canción podrá:
+- Reproducirse desde el perfil.
+- Mantenerse privada.
+- Publicarse para que otros usuarios puedan escucharla.
+- Consultar su información descriptiva.
+4.2.4. Gestión de proyectos
+El usuario podrá seleccionar un proyecto guardado y cargarlo en el estudio de grabación para continuar trabajando desde el punto en el que lo dejó.
+
+Cada proyecto podrá administrarse mediante las siguientes operaciones:
+Operación	Descripción
+Abrir	Cargar el proyecto en el DAW.
+Eliminar	Borrar el proyecto guardado.
+Cambiar nombre	Modificar el nombre del proyecto.
+Cambiar descripción	Editar su descripción.
+Cambiar imagen	Asignar una imagen identificatoria.
+Imagen genérica	Utilizar una imagen predeterminada de la plataforma.
+
+4.2.5. Notificaciones y actividad social
+El perfil contará con un apartado para visualizar movimientos relacionados con la actividad social del usuario.
+
+En el MVP se contempla:
+
+- Notificaciones cuando otro usuario comienza a seguirlo.
+4.3. Perfil de otros usuarios
+Los usuarios podrán acceder a los perfiles de otras personas registradas para conocer sus producciones musicales.
+
+El perfil de terceros mostrará:
+- Nombre de usuario.
+- Foto de perfil.
+- Botón para seguir al usuario.
+- Botón para dejar de seguirlo cuando ya exista una relación de seguimiento.
+- Botón para activar o desactivar notificaciones de nuevas publicaciones.
+- Listado de canciones públicas del usuario.
+4.3.1. Seguimiento de usuarios
+La plataforma permitirá establecer relaciones de seguimiento entre cuentas.
+
+Un usuario podrá:
+- Seguir a otro usuario.
+- Dejar de seguir a un usuario.
+- Consultar sus seguidores y seguidos.
+- Activar notificaciones para recibir avisos cuando un usuario publique una nueva canción.
+4.3.2. Cuentas privadas
+Se contempla la posibilidad de que un usuario configure su cuenta como privada.
+
+En ese caso:
+- Sus canciones no serán visibles para usuarios que no lo sigan.
+- Los usuarios que lo sigan podrán acceder a sus publicaciones.
+- Las canciones privadas individuales no deberán confundirse con las publicaciones de una cuenta privada.
+Regla importante: la privacidad de una cuenta y la privacidad de una canción son dos conceptos diferentes. Una canción marcada como privada no debe hacerse pública simplemente porque alguien siga al creador.
+4.4. Modelo de información de una canción
+Una canción guardada o publicada estará compuesta por los siguientes atributos:
+Atributo	Descripción
+Nombre	Título de la canción.
+Género musical	Clasificación musical de la producción.
+Duración total	Tiempo total de reproducción.
+Artista	Usuario que creó la canción.
+Descripción	Breve descripción opcional de la canción.
+Estado de privacidad	Indica si la canción es pública o privada.
+Archivo de audio	Archivo correspondiente a la canción exportada.
+Imagen o video	Contenido multimedia representativo opcional.
+
+4.5. Modelo de información de un proyecto
+Un proyecto musical guardado estará compuesto por:
+Atributo	Descripción
+Nombre	Nombre identificatorio del proyecto.
+Cantidad de pistas activas	Cantidad de pistas que forman parte del proyecto.
+Duración grabada	Duración del material de audio registrado.
+Género musical	Género asociado al proyecto.
+Descripción	Descripción opcional del proyecto.
+Imagen identificatoria	Imagen personalizada o genérica.
+Estado	Proyecto en proceso, todavía no exportado como canción final.
+
+Diferencia entre canción y proyecto:
+- Un proyecto es un trabajo en proceso que conserva la información necesaria para continuar editándolo.
+- Una canción es una producción exportada que puede almacenarse, reproducirse y publicarse.
+
+5. Módulo DAW – Estudio de grabación
+Incluido en MVP
+El estudio de grabación será el componente principal de producción musical de la plataforma.
+
+Permitirá grabar y editar audio mediante múltiples pistas directamente desde el navegador, sin instalar un DAW externo.
+5.1. Interfaz general
+El DAW estará compuesto por una grilla de trabajo donde se visualizarán las pistas de audio y sus respectivos controles.
+
+Cada pista representará un canal independiente dentro del proyecto musical.
+
+El usuario podrá grabar diferentes partes de una canción utilizando el mismo micrófono, organizando cada grabación en una pista diferente.
+5.2. Controles de cada pista
+Cada pista contará con los siguientes controles:
+Control	Funcionalidad
+REC (On/Off)	Habilitar o deshabilitar la pista para grabación.
+Monitoreo	Escuchar en tiempo real la señal de entrada del micrófono.
+SOLO	Reproducir únicamente la pista seleccionada.
+MUTE	Silenciar la pista seleccionada.
+Nombre	Identificar y organizar la pista.
+Efectos	Acceso a efectos de audio. No estará habilitado funcionalmente en el MVP.
+
+5.3. Grabación general
+El DAW contará con un botón general de grabación.
+
+Este botón permitirá iniciar la reproducción y grabación simultánea de todas las pistas que tengan habilitada la opción REC.
+Funcionamiento esperado
+1. El usuario crea las pistas necesarias.
+2. Selecciona cuáles desea habilitar para grabación.
+3. Posiciona el cursor de reproducción en el punto deseado de la grilla.
+4. Presiona el botón general de grabación.
+5. El sistema comienza a grabar en las pistas habilitadas.
+6. Las pistas que no tengan REC activado no recibirán nuevas grabaciones.
+La grabación deberá respetar la posición inicial del cursor dentro de la grilla.
+5.4. Administración de pistas
+El usuario podrá crear, organizar y eliminar pistas desde el área de trabajo.
+Menú contextual fuera de una pista
+Al hacer clic derecho sobre un espacio vacío de la grilla se desplegará un menú contextual.
+
+La primera opción disponible será:
+
+- Agregar nueva pista.
+Menú contextual sobre una pista
+Al hacer clic derecho sobre una pista se desplegarán las siguientes opciones:
+- Copiar pista.
+- Cortar pista.
+- Eliminar pista.
+5.5. Edición de fragmentos de audio
+Los fragmentos de audio grabados dentro de cada pista podrán manipularse directamente mediante el mouse.
+Operaciones de edición
+- Mover: cambiar la posición del fragmento dentro de la grilla.
+- Recortar: modificar los límites del fragmento para ajustar su duración.
+- Copiar: duplicar el fragmento seleccionado.
+- Cortar: retirar el fragmento y conservarlo temporalmente para pegarlo.
+- Pegar: insertar un fragmento previamente copiado o cortado.
+- Eliminar: borrar el fragmento seleccionado.
+Menú contextual sobre un fragmento
+Al hacer clic derecho sobre un fragmento de audio se desplegarán:
+- Copiar.
+- Cortar.
+- Pegar.
+- Eliminar.
+5.6. Metrónomo y BPM
+En la parte inferior de la interfaz se encontrará la sección de control del tempo.
+
+Contendrá:
+- Botón para activar o desactivar el metrónomo.
+- Campo numérico para ingresar el BPM (Beats Per Minute).
+El BPM determinará la velocidad del pulso musical y permitirá al usuario grabar siguiendo una referencia rítmica.
+
+6. Alcance funcional del MVP
+El MVP (Minimum Viable Product) tendrá como objetivo ofrecer una primera versión funcional de la plataforma, priorizando las operaciones esenciales de grabación, almacenamiento y publicación musical.
+6.1. Funcionalidades incluidas
+Área	Funcionalidades
+Landing Page	Visualización de canciones públicas, navegación y buscadores.
+Autenticación	Registro e inicio de sesión.
+Comunidad	Búsqueda de canciones y perfiles, publicaciones y seguimiento.
+Perfiles	Visualización y edición del perfil propio.
+Canciones	Guardar, reproducir, publicar y administrar privacidad.
+Proyectos	Crear, guardar, abrir, editar información y eliminar proyectos.
+DAW	Grabación multipista desde el navegador.
+Edición	Mover, recortar, copiar, cortar, pegar y eliminar fragmentos.
+Controles	REC, monitoreo, SOLO y MUTE.
+Tempo	Metrónomo y configuración de BPM.
+Notificaciones	Avisos de nuevos seguidores y publicaciones de usuarios seleccionados.
+
+6.2. Funcionalidades fuera del MVP
+Las siguientes características se consideran posibles ampliaciones del proyecto:
+- Conexión y administración de múltiples entradas de audio independientes.
+- Selección y configuración avanzada de dispositivos de entrada.
+- Efectos de audio.
+- Ecualización y procesamiento de señal.
+- Compresión y reverberación.
+- Automatizaciones de volumen y parámetros.
+- Mezclador avanzado.
+- Herramientas de masterización.
+- Publicidad avanzada y campañas promocionales.
+- Funcionalidades adicionales de interacción social.
+
+7. Reglas de negocio generales
+Se establecen las siguientes reglas para mantener un comportamiento coherente entre los distintos módulos.
+ID	Regla
+RN-01	Un usuario no registrado solamente podrá acceder al contenido público.
+RN-02	Para crear proyectos y grabar será obligatorio iniciar sesión.
+RN-03	Cada proyecto pertenecerá a un único usuario creador.
+RN-04	Los proyectos guardados deberán conservar su información para permitir continuar trabajando posteriormente.
+RN-05	Una canción podrá ser pública o privada.
+RN-06	Solamente las canciones públicas aparecerán en el feed general.
+RN-07	Los usuarios podrán seguir y dejar de seguir otras cuentas.
+RN-08	Un usuario podrá activar notificaciones de publicaciones de cuentas que le interesen.
+RN-09	Solamente las pistas habilitadas mediante REC participarán en una grabación general.
+RN-10	La posición del cursor determinará dónde comenzará una nueva grabación.
+RN-11	Las operaciones de edición de audio deberán respetar la pista y el fragmento seleccionados.
+RN-12	Los proyectos en proceso y las canciones exportadas deberán administrarse como elementos diferentes.
+
+8. Flujos principales de utilización
+Estos flujos describen cómo se espera que los usuarios interactúen con las funcionalidades principales.
+8.1. Flujo de creación de una canción
+Inicio de sesión
+
+Crear nuevo proyecto
+
+Agregar y configurar pistas
+
+Grabar y editar audio
+
+Guardar proyecto
+
+Finalizar y exportar canción
+
+Elegir privacidad y publicar
+
+
+8.2. Flujo de descubrimiento musical
+1. El usuario ingresa a la Landing Page.
+2. Explora las canciones públicas.
+3. Busca canciones o perfiles.
+4. Selecciona una publicación.
+5. Reproduce la canción.
+6. Si tiene una cuenta, puede ingresar al perfil del artista.
+7. Puede comenzar a seguirlo y activar notificaciones.
+8.3. Flujo de continuación de un proyecto
+1. El usuario inicia sesión.
+2. Ingresa a su perfil.
+3. Accede al listado de proyectos guardados.
+4. Selecciona el proyecto que desea continuar.
+5. El sistema carga las pistas y la información previamente guardada.
+6. El usuario continúa grabando o editando.
+
+9. Consideraciones funcionales y técnicas para el desarrollo
+Hay algunos aspectos importantes que conviene definir antes de comenzar con la implementación.
+9.1. Persistencia de proyectos
+No alcanza con guardar únicamente el archivo de audio final.
+
+Para permitir que un usuario retome un proyecto, será necesario conservar:
+- Información de cada pista.
+- Archivos de audio individuales.
+- Posición de cada fragmento dentro de la grilla.
+- Duración y recortes realizados.
+- Configuración de grabación.
+- BPM del proyecto.
+- Nombres y estados de las pistas.
+9.2. Grabación desde el navegador
+La aplicación deberá solicitar permisos de acceso al micrófono del usuario.
+
+También será necesario contemplar:
+- Compatibilidad entre navegadores.
+- Grabación mediante APIs de audio del navegador.
+- Sincronización entre pistas.
+- Manejo de errores cuando no exista un micrófono disponible.
+- Almacenamiento y recuperación de las grabaciones.
+9.3. Exportación de canciones
+Se deberá implementar un mecanismo que permita combinar las diferentes pistas de un proyecto y generar un único archivo de audio final.
+
+Este archivo será el que se utilizará para reproducir y publicar canciones en la comunidad.
+9.4. Privacidad y permisos
+El sistema deberá verificar los permisos antes de permitir visualizar canciones, proyectos y perfiles.
+
+Los proyectos en proceso serán privados y solamente accesibles por su propietario.
+
+10. Aspectos pendientes de definición
+Para evitar tomar decisiones técnicas o funcionales prematuras, se identifican los siguientes puntos que todavía necesitan especificación.
+Tema	Decisión pendiente
+Formato de exportación	WAV, MP3 u otros formatos.
+Límite de pistas	Cantidad máxima de pistas por proyecto.
+Duración	Duración máxima permitida para grabaciones.
+Almacenamiento	Límite de espacio por usuario.
+Autosave	Si se guardarán automáticamente los cambios.
+Cuentas privadas	Si se requerirá aprobación para aceptar seguidores.
+Canciones privadas	Si serán visibles únicamente para el creador o también para seguidores autorizados.
+Notificaciones	Notificaciones internas, por correo o ambas.
+Publicaciones	Si se permitirá editar o eliminar canciones ya publicadas.
+Publicidad	Modalidad de contratación y promoción de publicaciones.
+BPM	Rango permitido y comportamiento del metrónomo.
+Edición	Si se permitirá deshacer y rehacer operaciones.
+
+
+11. Posible organización del desarrollo
+Para organizar el trabajo, recomiendo dividir el desarrollo en etapas.
+Etapa	Objetivo
+1. Base de la plataforma	Autenticación, usuarios y estructura general.
+2. Comunidad musical	Feed, perfiles, canciones y seguidores.
+3. DAW básico	Interfaz, pistas y controles de grabación.
+4. Motor de audio	Grabación, sincronización y edición multipista.
+5. Persistencia	Guardado y recuperación de proyectos.
+6. Exportación	Generación de canciones finales.
+7. Integración	Conexión entre DAW y comunidad.
+8. Testing	Pruebas funcionales, compatibilidad y corrección de errores.
+
+
+12. Visión a futuro
+La plataforma no busca limitarse a ser un simple grabador de audio online.
+
+La idea es construir un entorno musical donde los usuarios puedan desarrollar sus propias producciones, compartirlas y descubrir el trabajo de otros artistas sin abandonar la misma aplicación.
+
+A futuro, el proyecto podría evolucionar hacia un ecosistema que integre:
+- Estudio de grabación multipista avanzado.
+- Procesamiento y efectos de audio en tiempo real.
+- Compatibilidad con interfaces de audio y múltiples entradas.
+- Herramientas de mezcla y masterización.
+- Colaboración musical entre usuarios.
+- Proyectos compartidos para trabajar con otros artistas.
+- Comunidad musical con recomendaciones y tendencias.
+- Sistema de promoción para artistas independientes.
